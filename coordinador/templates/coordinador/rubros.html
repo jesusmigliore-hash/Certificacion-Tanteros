@@ -1,0 +1,25 @@
+{% extends "coordinador/_pagina_formulario.html" %}
+
+{% block encabezado_tabla %}
+  <tr>
+    <th>Nombre</th>
+    <th>Activo</th>
+    <th>Descripción</th>
+  </tr>
+{% endblock %}
+
+{% block cuerpo_tabla %}
+  {% for rubro in registros %}
+    <tr>
+      <td>{{ rubro.nombre }}</td>
+      <td>
+        {% if rubro.activo %}
+          <span class="badge badge-activo">Activo</span>
+        {% else %}
+          <span class="badge badge-inactivo">Inactivo</span>
+        {% endif %}
+      </td>
+      <td>{{ rubro.descripcion|default:"—" }}</td>
+    </tr>
+  {% endfor %}
+{% endblock %}

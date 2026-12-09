@@ -1,0 +1,25 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+
+# Base de datos SQLite (se regenera con makemigrations/migrate)
+*.sqlite3
+
+# Entornos virtuales
+.venv/
+venv/
+env/
+
+# Variables de entorno y secretos
+.env
+
+# Django
+/staticfiles/
+/media/
+
+# Editor / sistema
+.vscode/
+.idea/
+.DS_Store
+*.log

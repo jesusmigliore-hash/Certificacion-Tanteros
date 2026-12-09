@@ -1,0 +1,25 @@
+{% extends "coordinador/_pagina_formulario.html" %}
+
+{% block encabezado_tabla %}
+  <tr>
+    <th>Código</th>
+    <th>Nombre</th>
+    <th>Activo</th>
+  </tr>
+{% endblock %}
+
+{% block cuerpo_tabla %}
+  {% for obra in registros %}
+    <tr>
+      <td>{{ obra.codigo }}</td>
+      <td>{{ obra.nombre }}</td>
+      <td>
+        {% if obra.activo %}
+          <span class="badge badge-activo">Activo</span>
+        {% else %}
+          <span class="badge badge-inactivo">Inactivo</span>
+        {% endif %}
+      </td>
+    </tr>
+  {% endfor %}
+{% endblock %}

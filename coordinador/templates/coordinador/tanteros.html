@@ -1,0 +1,19 @@
+{% extends "coordinador/_pagina_formulario.html" %}
+
+{% block encabezado_tabla %}
+  <tr>
+    <th>Nombre</th>
+    <th>Grupo</th>
+    <th>Rubro</th>
+  </tr>
+{% endblock %}
+
+{% block cuerpo_tabla %}
+  {% for tantero in registros %}
+    <tr>
+      <td>{{ tantero.nombre }}</td>
+      <td>{{ tantero.grupo|default:"—" }}</td>
+      <td>{{ tantero.rubro.nombre }}</td>
+    </tr>
+  {% endfor %}
+{% endblock %}
