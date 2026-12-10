@@ -1,0 +1,23 @@
+{% extends "coordinador/_pagina_formulario.html" %}
+
+{% block encabezado_tabla %}
+  <tr>
+    <th>Rubro</th>
+    <th>Detalle visible</th>
+    <th>Unidad</th>
+    <th>Tipo de medición</th>
+    <th>Observación</th>
+  </tr>
+{% endblock %}
+
+{% block cuerpo_tabla %}
+  {% for tarea in registros %}
+    <tr>
+      <td>{{ tarea.rubro.nombre }}</td>
+      <td>{{ tarea.detalle_visible }}</td>
+      <td>{{ tarea.get_unidad_display }}</td>
+      <td>{{ tarea.get_tipo_medicion_display }}</td>
+      <td>{{ tarea.observacion|default:"—" }}</td>
+    </tr>
+  {% endfor %}
+{% endblock %}

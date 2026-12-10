@@ -1,6 +1,6 @@
 from django.contrib import admin
 
-from .models import Obra, Rubro, Tantero
+from .models import Obra, Rubro, Tantero, Tarea
 
 
 @admin.register(Rubro)
@@ -22,3 +22,10 @@ class TanteroAdmin(admin.ModelAdmin):
     list_display = ("id", "nombre", "grupo", "rubro")
     list_filter = ("grupo", "rubro")
     search_fields = ("nombre", "grupo")
+
+
+@admin.register(Tarea)
+class TareaAdmin(admin.ModelAdmin):
+    list_display = ("id", "detalle_visible", "rubro", "unidad", "tipo_medicion")
+    list_filter = ("rubro", "unidad", "tipo_medicion")
+    search_fields = ("detalle_visible", "observacion")

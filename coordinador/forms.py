@@ -1,6 +1,6 @@
 from django import forms
 
-from .models import Obra, Rubro, Tantero
+from .models import Obra, Rubro, Tantero, Tarea
 
 
 class RubroForm(forms.ModelForm):
@@ -73,3 +73,36 @@ class TanteroForm(forms.ModelForm):
         super().__init__(*args, **kwargs)
         self.fields["rubro"].queryset = Rubro.objects.filter(activo=True)
         self.fields["rubro"].empty_label = "Seleccione un rubro"
+
+
+class TareaForm(forms.ModelForm):
+    class Meta:
+        model = Tarea
+        fields = ("rubro", "detalle_visible", "unidad", "tipo_medicion", "observacion")
+        labels = {
+            "rubro": "Rubro",
+            "detalle_visible": "Detalle visible",
+            "unidad": "Unidad",
+            "tipo_medicion": "Tipo de medición",
+            "observacion": "Observación",
+        }
+        widgets = {
+            "rubro": forms.Select(attrs={"class": "campo"}),
+            "detalle_visible": forms.TextInput(attrs={
+                "placeholder": "Ej. Excavación en material tipo I",
+                "class": "campo",
+            }),
+            "unidad": forms.Select(attrs={"class": "campo"}),
+            "tipo_medicion": forms.Select(attrs={"class": "campo"}),
+            "observacion": forms.Textarea(attrs={
+                "rows": 3,
+                "placeholder": "Observación opcional",
+                "class": "campo",
+            }),
+        }
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        self.fields["rubro"].queryset = Rubro.objects.filter(activo=True)
+        self.fields["rubro"].empty_label = "Seleccione un rubro"
+        self.fields["observacion"].required = False

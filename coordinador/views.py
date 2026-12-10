@@ -2,13 +2,13 @@ from django.contrib import messages
 from django.http import HttpResponse
 from django.shortcuts import redirect, render
 
-from .forms import ObraForm, RubroForm, TanteroForm
-from .models import Obra, Rubro, Tantero
+from .forms import ObraForm, RubroForm, TanteroForm, TareaForm
+from .models import Obra, Rubro, Tantero, Tarea
 
 
 def bienvenida(request):
     """Devuelve un mensaje de bienvenida como respuesta HTTP en texto plano."""
-    return HttpResponse("Bienvenido a la aplicacion coordinador", content_type="text/plain")
+    return render(request, "coordinador/bienvenida.html")
 
 
 def rubros(request):
@@ -68,4 +68,24 @@ def tanteros(request):
         "descripcion": "Registro y listado de tanteros.",
         "form": form,
         "registros": Tantero.objects.select_related("rubro").all(),
+    })
+
+
+def tareas(request):
+    """Alta y listado de tareas."""
+    if request.method == "POST":
+        form = TareaForm(request.POST)
+        if form.is_valid():
+            form.save()
+            messages.success(request, "Tarea registrada correctamente.")
+            return redirect("tareas")
+        messages.error(request, "No se pudo guardar. Revisa los campos marcados.")
+    else:
+        form = TareaForm()
+
+    return render(request, "coordinador/tareas.html", {
+        "titulo": "Tareas",
+        "descripcion": "Registro y listado de tareas.",
+        "form": form,
+        "registros": Tarea.objects.select_related("rubro").all(),
     })
